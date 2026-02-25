@@ -1,0 +1,22 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+:host {
+    grid-area: catalog;
+    @media (max-width: 400px) { @include flex-center; }
+}
+
+.button { 
+    @include button;
+    @include button-colors(#399cfe, #3e82c6, #0557a9);
+    @include button-condition;
+    
+    border: 1px solid $color-primary;
+    white-space: nowrap;
+    padding: 10px 25px;
+    
+    @media (max-width: 1000px) { 
+        font-size: 14px; 
+        padding: 10px;
+    }
+}

@@ -1,0 +1,40 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+:host {
+    grid-area: actions;
+    @media (max-width: 780px) { @include flex-center; }
+}
+
+.header-actions { 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.button { 
+    @include button;
+    @include button-colors($color-white, $color-white, $color-white);
+    @include button-condition;
+    
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    color: $color-primary;
+    background-color: $color-white;
+    border: none;
+    white-space: nowrap;
+
+    @media (max-width: 1000px) { 
+        font-size: 14px;
+        white-space: wrap; 
+    }
+}
+
+.wrapper {
+    @include wrapper;
+}
+
+.badge {
+    @include badge;
+}

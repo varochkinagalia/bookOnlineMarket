@@ -1,0 +1,25 @@
+<div class = "books">
+    <div class = "title">Понравившиеся книги</div>
+    <div class = "row">
+        @if (books().length !== 0) {
+            @for (book of books(); track book.id){
+                <div class = "cell">
+                    <img [src] = "book.image" alt = "book-image" class = "book-image">
+                    <span class = "book-price">{{ book.price }} руб.</span>
+                    <button class = "book-title" type = "button" (click) = "getDescription(book.id)">{{ book.title }}</button>
+                    <span class = "book-author">{{ book.author }}</span>
+                    <div class = "buttons">
+                        <button class = "buy" type = "button" (click) = "addCart(book.id)">Купить</button>
+                        <button class = "unlike" type = "button" (click) = "deleteLike(book.id)"><i class="fa-solid fa-heart-crack"></i></button>
+                    </div>
+                    @if (toastService.showToast()) {
+                        <div class="toast">{{ toastService.toastMessage() }}</div>
+                    }
+                </div>
+            }
+        }
+        @if (books().length === 0) {
+            <span class = "text">Нет понравившихся книг!</span>
+        }
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<div class = "description">
+    <div class = "title">Описание</div>
+    @if (book(); as book) {
+        <div class = "book">
+            <div class = "header">
+                <div class = "book-title">{{ book.title }}</div>
+                <div class = "book-author">{{ book.author }}</div>
+            </div>
+            <div class = "main">
+                <img [src] = "book.image" alt = "book-image" class = "book-image">
+                <div class = "book-description">{{ book.description }}</div>
+                <div class = "book-info">
+                    <div class = "book-price">{{ book.price }} р.</div>
+                    @if (descriptionService.isLogged()){
+                        <div class = "buttons">
+                            <button class = "buy" type = "button" (click) = "addCart()">Купить</button>
+                            <button class = "like" type = "button" (click) = "addLike()"><i class="fa-solid fa-heart"></i></button>
+                        </div>
+                    }
+                </div>
+                @if (toastService.showToast()) {
+                    <div class="toast">{{ toastService.toastMessage() }}</div>
+                }
+            </div>
+        </div>
+    }
+</div>

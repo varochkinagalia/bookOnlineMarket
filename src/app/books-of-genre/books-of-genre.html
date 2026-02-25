@@ -1,0 +1,22 @@
+<div class = "books">
+    <div class = "title">{{this.genre()}}</div>
+    <div class = "row">
+        @for (book of books(); track book.id){
+            <div class = "cell">
+                <img [src] = "book.image" alt = "book-image" class = "book-image">
+                <span class = "book-price">{{ book.price }} руб.</span>
+                <button class = "book-title" type = "button" (click) = "getDescription(book.id)">{{ book.title }}</button>
+                <span class = "book-author">{{ book.author }}</span>
+                @if (booksOfGenreService.isLogged()){
+                    <div class = "book-buttons">
+                        <button class = "buy" type = "button" (click) = "addCart(book.id)">Купить</button>
+                        <button class = "like" type = "button" (click) = "addLike(book.id)"><i class="fa-solid fa-heart"></i></button>
+                    </div>
+                    @if (toastService.showToast()) {
+                        <div class="toast">{{ toastService.toastMessage() }}</div>
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>

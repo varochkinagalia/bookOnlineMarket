@@ -1,0 +1,17 @@
+<div class = "modal">
+    <div class = "catalog">
+        <div class = "catalog__header">
+            <button class = "button button--close" type = "button" (click) = 'close()'>
+                <svg fill="#000000" width="18px" height="18px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 14.545L1.455 16 8 9.455 14.545 16 16 14.545 9.455 8 16 1.455 14.545 0 8 6.545 1.455 0 0 1.455 6.545 8z" fill-rule="evenodd" fill = "#66B2FF"/>
+                </svg>
+            </button>
+            <div class = "title">Каталог</div>
+        </div>
+        <div class = "catalog__main">
+            @for (genre of this.genres(); track genre){
+                <button class = "button button--genre" type = "button" (click) = "openGenre(genre)">{{genre}}</button>
+            }
+        </div>
+    </div>
+</div>

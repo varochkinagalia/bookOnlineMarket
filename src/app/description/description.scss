@@ -1,0 +1,101 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+.description {
+    @include page;
+    padding: 70px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 50px;
+
+    @media (max-width: 1200px) { padding: 30px; }
+}
+
+.book { 
+    display: flex;
+    flex-direction: column;
+    row-gap: 50px;
+
+    @media (max-width: 1200px) { @include flex-center; }
+}
+
+.title { 
+    @include title; 
+    @media (max-width: 1000px) { font-size: 26px; }
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+
+    @media (max-width: 1200px) { @include flex-center; }
+}
+
+.book-title { 
+    font-weight: bold;
+    font-size: 28px;
+    @media (max-width: 1200px) { text-align: center; }
+    @media (max-width: 1000px) { font-size: 20px; }
+}
+
+.book-author { 
+    @include author; 
+    text-align: left;
+    @media (max-width: 1200px) { text-align: center; }
+}
+
+.main { 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @media (max-width: 1200px) { 
+        @include flex-center; 
+        flex-direction: column;
+        row-gap: 40px;
+    }
+}
+
+.book-image { @include image; }
+
+.book-description {
+    width: 600px;
+    @media (max-width: 1200px) { 
+        width: 90%; 
+        text-align: center;
+    }
+}
+
+.book-info { 
+    border: 5px solid $color-primary;
+    padding: 20px;
+    @include flex-center;
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
+
+.buttons { 
+    display: flex;
+    column-gap: 5px;
+}
+
+.like { 
+    @include button;
+    padding: 0 15px;
+    border: none;
+    @include button-colors(#399cfe, #3e82c6, #0557a9);
+}
+
+.buy { 
+    @include button;
+    border: 1px solid $color-primary;
+    padding: 10px 25px;
+    @include button-colors(#399cfe, #3e82c6, #0557a9);
+    white-space: wrap;
+}
+
+.toast { 
+    @include toast;
+}

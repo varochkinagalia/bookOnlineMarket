@@ -1,0 +1,75 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+:host { 
+    display: block; 
+}
+
+.hero { 
+    padding: 50px 70px;
+    font-weight: bold;
+    @include page;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @media (max-width: 1400px){ padding: 50px; }
+
+    @media (max-width: 1255px){
+        flex-direction: column-reverse;
+        row-gap: 40px;
+    }
+
+    @media (max-width: 800px){
+        padding: 30px;
+        row-gap: 25px;
+    }
+
+    @media (max-width: 600px) {
+        padding: 20px;
+        row-gap: 15px;
+    }
+
+    &__left { 
+        display: flex;
+        flex-direction: column;
+        row-gap: 40px;
+        width: 400px;
+
+        @media (max-width: 1255px){
+            width: 85%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 800px) { row-gap: 30px; }
+    }
+
+    &__right { @include flex-center; }
+}
+
+.title { 
+    font-size: 40px;
+    @media (max-width: 800px) { 
+        text-align: center; 
+        font-size: 32px;
+    }
+}
+
+.subtitle { 
+    font-size: 28px;
+    @media (max-width: 800px) { 
+        text-align: center; 
+        font-size: 20px;
+    }
+}
+
+.text { 
+    @media (max-width: 1250px) { text-align: center; } 
+    @media (max-width: 1250px) { font-size: 14px; } 
+}
+
+.book { 
+    @media (max-width: 800px){ width: 95%; } 
+}

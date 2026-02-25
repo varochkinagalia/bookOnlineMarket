@@ -1,0 +1,12 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+.button { 
+    width: 100px;
+    @include flex-center;
+    border: none;
+    padding: 10px;
+    @include button;
+    @include button-colors(#399cfe, #3e82c6, #0557a9);
+    @include button-condition;
+}

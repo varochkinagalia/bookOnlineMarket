@@ -1,0 +1,41 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+.data {
+    @include data;
+}
+
+.subtitle { 
+    @include subtitle;
+}
+
+.orders { 
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+
+}
+
+.books { 
+    @include books;
+}
+
+.book { 
+    @include book;
+}
+
+.book-image { 
+    @include image;
+}
+
+.book-title { 
+    @include book-title;
+}
+
+.book-author {
+    @include author;
+}
+
+.text { 
+    @include text;
+}

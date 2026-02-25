@@ -1,0 +1,23 @@
+<main class = "main">
+    <div class = "title">Сегодня в моих рекомендациях</div>
+    <div class = "books">
+        @for (book of books(); track book.id){
+            <div class = "book">
+                <img [src] = "book.image" alt = "book-image" class = "book-image">
+                <span class = "book-price">{{ book.price }} руб.</span>
+                <button class = "book-title" type = "button" (click) = "getDescription(book.id)">{{ book.title }}</button>
+                <span class = "book-author">{{ book.author }}</span>
+                @if (mainService.isLogged()){
+                    <div class = "book-buttons">
+                        <button class = "buy" type = "button" (click) = "addCart(book.id)">Купить</button>
+                        <button class = "like" type = "button" (click) = "addLike(book.id)"><i class="fa-solid fa-heart"></i></button>
+                    </div>
+
+                    @if (toastService.showToast()) {
+                        <div class="toast">{{ toastService.toastMessage() }}</div>
+                    }
+                }
+            </div>
+        }
+    </div>
+</main>

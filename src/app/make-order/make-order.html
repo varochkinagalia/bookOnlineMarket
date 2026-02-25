@@ -1,0 +1,102 @@
+<div class = "order">
+    <div class = "title">Заказ</div>
+    <div class = "books">
+        @for (book of books(); track book.id){
+            <div class = "book">
+                <img [src] = "book.image" alt = "book-image" class = "book-image">
+                <span class = "book-price">{{ book.price }} руб.</span>
+                <button class = "book-title" type = "button" (click) = "getDescription(book.id)">{{ book.title }}</button>
+                <span class = "book-author">{{ book.author }}</span>
+            </div>
+        }
+    </div>
+    <div class = "text">Итоговая сумма: {{sum()}} р.</div>
+
+    <div class="form">
+        <div class = "text">Контактные данные</div>
+        
+        <div class="form-group">
+            <label for="fullName">ФИО </label>
+            <input 
+                class = "input"
+                type="text" 
+                id="fullName"
+                name="fullName"
+                placeholder="Иванов Иван Иванович"
+                [(ngModel)] = "fio"
+                required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Телефон </label>
+            <input 
+                class = "input"
+                type="tel" 
+                id="phone"
+                name="phone"
+                placeholder="+7 (999) 123-45-67"
+                [(ngModel)] = "phone"
+                required>
+        </div>
+        
+        <div class = "text">Адрес доставки</div>
+        
+        <div class="form-group">
+            <label for="city">Город </label>
+            <input 
+                class = "input"
+                type="text" 
+                id="city"
+                name="city"
+                placeholder="Москва"
+                [(ngModel)] = "city"
+                required>
+        </div>
+        
+        <div class="form-group">
+            <label for="street">Улица </label>
+            <input 
+                class = "input"
+                type="text" 
+                id="street"
+                name="street"
+                placeholder="Ленина"
+                [(ngModel)] = "street"
+                required>
+        </div>
+            
+        <div class="form-group">
+            <label for="house">Дом </label>
+            <input 
+                class = "input"
+                type="text" 
+                id="house"
+                name="house"
+                placeholder="15"
+                [(ngModel)] = "house"
+                required>
+        </div>
+        
+        <div class = "text">Способ оплаты</div>
+        
+        <div class="form-group">
+            <select name="pay" class = "input" [(ngModel)] = "pay">
+                <option value="money">Наличными при получении</option>
+                <option value="money_online">Картой при получении</option>
+            </select>
+        </div>
+        
+        @if (errorMessage()) {
+            <span aria-live="polite">{{errorMessage()}}</span>
+        }
+    </div>
+
+    <div class = "buttons">
+        <button class = "button" type = "button" (click) = "order()">Оформить заказ</button>
+        <button class = "button" type = "button" (click) = "back()">Назад</button>
+
+    </div>
+    @if (toastService.showToast()) {
+        <div class="toast">{{ toastService.toastMessage() }}</div>
+    }
+</div>

@@ -1,0 +1,50 @@
+<div class = "header-actions">
+    @if (headerActionsService.isLogged()) {
+        <button class = "button" type = "button" (click) = "openProfile()">
+            <i class="fas fa-user"></i>
+            <span>Профиль</span>
+        </button>
+        
+        <button class = "button" type = "button" (click) = "openLike()">
+            <div class="wrapper">
+                <i class="fa-regular fa-heart"></i>
+                @if (likeCount() > 0) {
+                    <span class="badge">{{ likeCount() }}</span>
+                }
+            </div>
+            <span>Мои книги</span>
+        </button>
+        
+        <button class = "button" type = "button" (click) = "openOrders()">
+            <div class = "wrapper">
+                @if (ordersCount() > 0) {
+                    <span class="badge">{{ ordersCount() }}</span>
+                }
+                <i class="fas fa-boxes"></i>
+            </div>
+            <span>Заказы</span>
+        </button>
+        
+        <button class = "button" type = "button" (click) = "openCart()">
+            <div class="wrapper">
+                <i class="fas fa-shopping-cart"></i>
+                @if (cartCount() > 0) {
+                    <span class="badge">{{ cartCount() }}</span>
+                }
+            </div>
+            <span>Корзина</span>
+        </button>
+    }
+    
+    @if (!headerActionsService.isLogged()) {
+        <button class = "button" type = "button" (click) = "openEnter()">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Вход</span>
+        </button>
+
+        <button class = "button" type = "button" (click) = "openAuthorization()">
+            <i class="fas fa-user-plus"></i>
+            <span>Регистрация</span>
+        </button>
+    }
+</div>

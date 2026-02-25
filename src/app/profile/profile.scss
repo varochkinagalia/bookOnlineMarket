@@ -1,0 +1,23 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+.profile { 
+    @include page;
+    display: flex;
+    flex-direction: column;
+    row-gap: 50px;
+    padding: 70px;
+
+    @media (max-width: 1000px) { padding: 30px; }
+}
+
+.title { 
+    @include title;
+    @media (max-width: 1000px) { font-size: 26px; }
+}
+
+.main { 
+    display: flex;
+    flex-direction: column;
+    row-gap: 80px;
+}

@@ -1,0 +1,96 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+.order {
+    @include page;
+    padding: 70px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 50px;
+
+    @media (max-width: 1200px) { padding: 30px; }
+}
+
+.title { 
+    @include title; 
+    @media (max-width: 1000px) { font-size: 26px; }
+}
+
+.books { 
+    @include books;
+    column-gap: 30px;
+    justify-content: flex-start;
+}
+
+.book { 
+    @include book;
+}
+
+.book-image { 
+    @include image;
+}
+
+.book-title { 
+    @include book-title;
+}
+
+.book-author {
+    @include author;
+}
+
+.text { 
+    font-weight: bold;
+}
+
+.toast { 
+    @include toast;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 30px;
+}
+
+.form-group { 
+    display: flex;
+    flex-direction: column;
+    row-gap: 15px;
+}
+
+.input { 
+    @include button;
+    border: none;
+    width: 50%;
+    padding: 10px 15px;
+
+    &:focus {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 1000px) { 
+        width: 70%;
+    }
+
+    @media (max-width: 500px) { 
+        width: 95%;
+    }
+}
+
+.buttons { 
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    column-gap: 5px;
+    row-gap: 10px;
+}
+
+.button { 
+    border: none;
+    white-space: nowrap;
+    padding: 10px 15px;
+    @include button;
+    @include button-colors(#399cfe, #3e82c6, #0557a9);
+    @include button-condition;
+}

@@ -1,0 +1,14 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+.data { 
+    @include data;
+}
+
+.subtitle { 
+    @include subtitle;
+}
+
+.text { 
+    @include text;
+}

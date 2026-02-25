@@ -1,0 +1,54 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+.search { 
+    padding: 70px;
+    @include page;
+    @include flex-center;
+}
+
+.text { text-align: center; }
+
+.book { 
+    width: 350px;
+    @include flex-center;
+    justify-content: space-between;
+    flex-direction: column;
+    row-gap: 15px;
+
+    @media (max-width: 1150px) { width: auto; }
+}
+
+.book-image { @include image; }
+
+.book-title { 
+    @include title-button;
+    @include button-condition;
+    border: none;
+}
+
+.book-author { @include author; }
+
+.buttons { 
+    display: flex;
+    column-gap: 5px;
+}
+
+.buy { 
+    @include button;
+    border: 1px solid $color-primary;
+    padding: 10px 25px;
+    @include button-colors(#399cfe, #3e82c6, #0557a9);
+    white-space: wrap;
+}
+
+.like { 
+    @include button;
+    padding: 0 15px;
+    border: none;
+    @include button-colors(#399cfe, #3e82c6, #0557a9);
+}
+
+.toast { 
+    @include toast;
+}

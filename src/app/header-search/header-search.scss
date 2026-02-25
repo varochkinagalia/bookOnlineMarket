@@ -1,0 +1,45 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+:host { 
+    grid-area: search;
+    @media (max-width: 400px) { @include flex-center; }
+}
+
+.header-search { 
+    display: flex;
+    column-gap: 3px;
+}
+
+.button {
+    @include button;
+    @include button-colors(#399cfe, #3e82c6, #0557a9);
+    @include button-condition;
+    
+    padding: 6px 15px;
+    border: 1px solid $color-primary;
+    
+    @media (max-width: 1000px) { font-size: 14px; }
+}
+
+.input { 
+    @include button;
+
+    width: 500px;
+    padding: 10px;
+    border: none;
+
+    &:focus {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 1200px) { width: 300px; }
+    @media (max-width: 1000px) { font-size: 14px; }
+    @media (max-width: 850px) { width: 200px; }
+    @media (max-width: 780px) { width: 100%; }
+}
+
+.error { 
+    @include author;
+}

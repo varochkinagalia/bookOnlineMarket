@@ -1,0 +1,40 @@
+<div class = "cart">
+    <div class = "title">Корзина</div>
+    <div class = "books">
+        @if (books().length !== 0) {
+            @for (book of books(); track book.number){
+                <div class = "book">
+                    <div class = "book__left">
+                        <img [src] = "book.image" alt = "book-image" class = "book-image">
+                        <button class = "book-title" type = "button" (click) = "getDescription(book.id)">{{ book.title }}</button>
+                        <span class = "book-author">{{ book.author }}</span>
+                    </div>
+                    <div class = "book__right">
+                        <span class = "book-price">{{ book.price }} руб.</span>
+                        <button class = "uncart" type = "button" (click) = "deleteCart(book.number)"><i class="fas fa-trash"></i></button>
+                        <label class="checkbox-container">
+                            <span class="checkbox-text">Выбрать</span>
+                            <input 
+                                type="checkbox" 
+                                class = "checkbox"
+                                [checked]="isSelected(book.number)"
+                                (change)="select(book.number)"
+                            >
+                        </label>
+                    </div>
+                </div>
+            }
+            @if (selectedCount() > 0) {
+                <div class = "button">
+                    <button class = "order" type = "button" (click) = "order()">Заказать ({{selectedCount()}}): {{sum()}} р.</button>
+                </div>
+            }
+            @if (toastService.showToast()) {
+                <div class="toast">{{ toastService.toastMessage() }}</div>
+            }
+        }
+        @if (books().length === 0) {
+            <span class = "text">В корзине нет книг!</span>
+        }
+    </div>
+</div>

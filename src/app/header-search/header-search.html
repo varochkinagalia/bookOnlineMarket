@@ -1,0 +1,7 @@
+<div class = "header-search">
+    <input class = "input" type="text" placeholder="Поиск..." [(ngModel)] = "search" (keyup.enter)="find()" name = "search">
+    <button class = "button" type = "button" (click) = "find()"><i class = "fas fa-search"></i></button>
+</div>
+@if (error()) {
+    <div class = "error">Введите название книги!</div>
+}

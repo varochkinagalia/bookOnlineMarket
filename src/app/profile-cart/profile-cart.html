@@ -1,0 +1,17 @@
+<div class = "data">
+    <div class = "subtitle">Корзина</div>
+    <div class = "books">
+        @if (books().length !== 0) {
+            @for (book of books(); track book.id){
+                <div class = "book">
+                    <img [src] = "book.image" alt = "book-image" class = "book-image">
+                    <button class = "book-title" type = "button" (click) = "getDescription(book.id)">{{ book.title }}</button>
+                    <span class = "book-author">{{ book.author }}</span>
+                </div>
+            }
+        }
+        @if (books().length === 0) {
+            <span class = "text">Нет книг в корзине!</span>
+        }
+    </div>
+</div>

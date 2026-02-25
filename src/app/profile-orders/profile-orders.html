@@ -1,0 +1,22 @@
+<div class = "data">
+    <div class = "subtitle">Заказы</div>
+    <div class = "orders">
+        @if (orders().length !== 0) {
+            @for (order of orders(); track $index) {
+                <div class = "text">Заказ номер {{order.id}}</div>
+                <div class = "books">
+                    @for (book of order.books; track $index){
+                        <div class = "book">
+                            <img [src] = "book.image" alt = "book-image" class = "book-image">
+                            <button class = "book-title" type = "button" (click) = "getDescription(book.id)">{{ book.title }}</button>
+                            <span class = "book-author">{{ book.author }}</span>
+                        </div>
+                    }
+                </div>
+            }
+        }
+        @if (orders().length === 0) {
+            <span class = "text">Нет заказов!</span>
+        }
+    </div>
+</div>

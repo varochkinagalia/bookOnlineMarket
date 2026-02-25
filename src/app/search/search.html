@@ -1,0 +1,22 @@
+<div class = "search">
+    @if (this.isFind() === false) {
+        <span class = "text">Данная книга не найдена!</span>
+    }
+    @if (this.isFind() === true && book(); as book) {
+        <div class = "book">
+            <img [src] = "book.image" alt = "book-image" class = "book-image">
+            <span class = "book-price">{{ book.price }} руб.</span>
+            <button class = "book-title" type = "button" (click) = "getDescription()">{{ book.title }}</button>
+            <span class = "book-author">{{ book.author }}</span>
+            @if (searchService.isLogged()){
+                <div class = "buttons">
+                    <button class = "buy" type = "button" (click) = "addCart()">Купить</button>
+                    <button class = "like" type = "button" (click) = "addLike()"><i class="fa-solid fa-heart"></i></button>
+                </div>
+                @if (toastService.showToast()) {
+                    <div class="toast">{{ toastService.toastMessage() }}</div>
+                }
+            }
+        </div>
+    }
+</div>

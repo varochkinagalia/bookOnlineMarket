@@ -1,0 +1,53 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+.modal { 
+    border-radius: $border-radius;
+    background-color: $color-white;
+    color: $color-primary;
+    padding: 30px;
+
+    @media (max-width: 500px) { 
+        width: 90vw;
+        height: 100vh;
+        padding: 20px;
+    }
+}
+
+.catalog { 
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+
+    &__header { 
+        display: flex;
+        flex-direction: column;
+        row-gap: 10px;
+    }
+
+    &__main { 
+        display: flex;
+        flex-direction: column;
+        row-gap: 20px;
+    }
+}
+
+.title { 
+    font-size: 24px; 
+    font-weight: bold;
+}
+
+.button { 
+    @include button-condition;
+
+    display: flex;
+    align-items: center;
+    border: none;
+    background-color: transparent;
+    font-family: $font-family;
+    font-size: $font-size;
+    color: $color-primary;
+    padding: 0;
+    
+    &--close { justify-content: end; }
+}
